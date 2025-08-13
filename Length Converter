@@ -1,0 +1,137 @@
+#!/bin/bash
+
+# Function to convert millimeters to centimeters
+function mm_to_cm {
+    local millimeters=$1
+    local centimeters=$(echo "scale=2; $millimeters / 10" | bc)
+    echo "$millimeters mm is equal to $centimeters cm"
+}
+
+# Function to convert centimeters to meters
+function cm_to_m {
+    local centimeters=$1
+    local meters=$(echo "scale=2; $centimeters / 100" | bc)
+    echo "$centimeters cm is equal to $meters m"
+}
+
+# Function to convert meters to kilometers
+function m_to_km {
+    local meters=$1
+    local kilometers=$(echo "scale=2; $meters / 1000" | bc)
+    echo "$meters m is equal to $kilometers km"
+}
+
+# Function to convert kilometers to meters
+function km_to_m {
+    local kilometers=$1
+    local meters=$(echo "scale=2; $kilometers * 1000" | bc)
+    echo "$kilometers km is equal to $meters m"
+}
+
+# Function to convert inches to centimeters
+function in_to_cm {
+    local inches=$1
+    local centimeters=$(echo "scale=2; $inches * 2.54" | bc)
+    echo "$inches in is equal to $centimeters cm"
+}
+
+# Function to convert feet to meters
+function ft_to_m {
+    local feet=$1
+    local meters=$(echo "scale=2; $feet * 0.3048" | bc)
+    echo "$feet ft is equal to $meters m"
+}
+
+# Function to convert yards to meters
+function yd_to_m {
+    local yards=$1
+    local meters=$(echo "scale=2; $yards * 0.9144" | bc)
+    echo "$yards yd is equal to $meters m"
+}
+
+# Function to convert miles to kilometers
+function mi_to_km {
+    local miles=$1
+    local kilometers=$(echo "scale=2; $miles * 1.60934" | bc)
+    echo "$miles mi is equal to $kilometers km"
+}
+
+# Function to convert kilometers to miles
+function km_to_mi {
+    local kilometers=$1
+    local miles=$(echo "scale=2; $kilometers / 1.60934" | bc)
+    echo "$kilometers km is equal to $miles mi"
+}
+
+# Function to display help message
+function show_help {
+    echo "Usage: $0 [OPTION] [VALUE]"
+    echo "Options:"
+    echo "  -mm_to_cm <value>   Convert millimeters to centimeters"
+    echo "  -cm_to_m <value>    Convert centimeters to meters"
+    echo "  -m_to_km <value>    Convert meters to kilometers"
+    echo "  -km_to_m <value>    Convert kilometers to meters"
+    echo "  -in_to_cm <value>   Convert inches to centimeters"
+    echo "  -ft_to_m <value>    Convert feet to meters"
+    echo "  -yd_to_m <value>    Convert yards to meters"
+    echo "  -mi_to_km <value>   Convert miles to kilometers"
+    echo "  -km_to_mi <value>   Convert kilometers to miles"
+    echo "  -h, --help          Display this help message"
+    exit 0
+}
+
+# Parse command-line options
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -mm_to_cm)
+            mm_to_cm $2
+            exit 0
+            ;;
+        -cm_to_m)
+            cm_to_m $2
+            exit 0
+            ;;
+        -m_to_km)
+            m_to_km $2
+            exit 0
+            ;;
+        -km_to_m)
+            km_to_m $2
+            exit 0
+            ;;
+        -in_to_cm)
+            in_to_cm $2
+            exit 0
+            ;;
+        -ft_to_m)
+            ft_to_m $2
+            exit 0
+            ;;
+        -yd_to_m)
+            yd_to_m $2
+            exit 0
+            ;;
+        -mi_to_km)
+            mi_to_km $2
+            exit 0
+            ;;
+        -km_to_mi)
+            km_to_mi $2
+            exit 0
+            ;;
+        -h|--help)
+            show_help
+            ;;
+        *)
+            echo "Invalid option: $1"
+            show_help
+            ;;
+    esac
+    shift
+done
+
+# If no arguments provided or incorrect usage, show help
+if [[ $# -eq 0 ]]; then
+    show_help
+fi
+
